@@ -34,9 +34,9 @@ else
 fi
 FZF_CTRL_T_COMMAND='find -L -mindepth 1 -maxdepth 1'
 if builtin type fzf-preview.sh > /dev/null; then
-  FZF_CTRL_T_OPTS='--preview "fzf-preview.sh {}" --bind ctrl-v:"execute(nvim \"$(realpath {})\")"'
+  FZF_CTRL_T_OPTS='--preview "fzf-preview.sh {}"'
 else
-  FZF_CTRL_T_OPTS='--preview "bat -n --color=always {}" --bind ctrl-v:"execute(nvim \"$(realpath {})\")"'
+  FZF_CTRL_T_OPTS='--preview "bat -n --color=always {}"'
 fi
 
 command-widget() {
@@ -87,7 +87,7 @@ cwd-history-widget() {
     --tac \
     --prompt 'cwd> ' \
     "--query=${query:+^$query }" \
-    --bind ctrl-v:"execute(nvim <<<{})" \
+    --bind alt-e:"execute(nvim <<<{})" \
     --bind ctrl-r:toggle-sort \
     --bind ctrl-z:ignore \
     --bind "$ATUIN_HISTORY_SWITCH_BIND")"
@@ -122,7 +122,7 @@ history-widget() {
     --tac \
     --prompt 'global> ' \
     "--query=${query:+^$query }" \
-    --bind ctrl-v:"execute(nvim <<<{})" \
+    --bind alt-e:"execute(nvim <<<{})" \
     --bind ctrl-r:toggle-sort \
     --bind ctrl-z:ignore \
     --bind "$ATUIN_HISTORY_SWITCH_BIND")"

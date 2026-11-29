@@ -12,4 +12,4 @@
 --bind alt-g:first
 --bind alt-G:last
 --bind alt-n:"execute-silent(echo -n {} | xclip -selection clipboard)+abort"
---bind ctrl-v:"execute(nvim \"$(realpath {})\")"
+--bind alt-e:"execute(nvim \"$(realpath {})\")"
